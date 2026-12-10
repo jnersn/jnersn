@@ -1,0 +1,51 @@
+name: Update statistics
+
+# Regenerates the profile statistics images once a week and, when a number has
+# changed, merges the new images through a pull request (main only takes PRs).
+#
+# STATS_TOKEN is a fine-grained personal access token with read-only Metadata
+# access to all repositories; the workflow's own token cannot see private ones.
+# This repository and its logs are public: never print repository names here.
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate images
+        env:
+          GH_TOKEN: ${{ secrets.STATS_TOKEN }}
+        run: |
+          set -eu
+          if [ -z "$GH_TOKEN" ]; then
+            echo "The STATS_TOKEN secret is not set." >&2
+            exit 1
+          fi
+          python3 scripts/update_stats.py --expect-private
+      - name: Merge the change through a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if git diff --quiet -- github-profile-stats.svg github-profile-stats-dark.svg; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="stats/$(date -u +%Y-%m-%d)-${{ github.run_id }}"
+          git switch -c "$branch"
+          git commit -m "Update repository statistics" -- github-profile-stats.svg github-profile-stats-dark.svg
+          git push -u origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Update repository statistics" \
+            --body "Weekly update of the profile statistics images."
+          gh pr merge "$branch" --squash --delete-branch

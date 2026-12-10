@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="424" viewBox="0 0 840 424" role="img" aria-labelledby="t d">
 <title id="t">Repository statistics</title>
-<desc id="d">30 repositories, 12 public. By type: 8 apps, 6 libraries, 6 command line tools, 6 automation and setup, 4 websites and services. By platform: macOS 12, iOS 7, Web 4, Linux 3, Android 1. Code by language: Swift 66%, TypeScript 12%, Python 10%, Kotlin 5%, other 7%.</desc>
+<desc id="d">30 repositories, 12 public. By type: 8 apps, 6 libraries, 6 command line tools, 6 automation and setup, 4 websites and services. By platform: macOS 12, iOS 7, Web 4, Linux 3, Android 1. Code by language: Swift 66%, TypeScript 12%, Python 11%, Kotlin 5%, other 6%.</desc>
 <style>
 .bg{fill:#ffffff;stroke:#d9dde3}
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#191919}
@@ -60,19 +60,19 @@ text{fill:#efefef}
 <clipPath id="c"><rect x="32" y="336" width="776" height="14" rx="4"/></clipPath><g clip-path="url(#c)">
 <rect class="s1" x="32.0" y="336" width="506.9" height="14"/>
 <rect class="s2" x="540.9" y="336" width="92.2" height="14"/>
-<rect class="s3" x="635.0" y="336" width="76.8" height="14"/>
-<rect class="s4" x="713.8" y="336" width="38.4" height="14"/>
-<rect class="s0" x="754.2" y="336" width="53.8" height="14"/>
+<rect class="s3" x="635.0" y="336" width="84.5" height="14"/>
+<rect class="s4" x="721.5" y="336" width="38.4" height="14"/>
+<rect class="s0" x="761.9" y="336" width="46.1" height="14"/>
 </g>
 <rect class="s1" x="32" y="366" width="10" height="10" rx="2"/>
 <text class="l" x="48" y="376">Swift <tspan class="v" dx="2">66%</tspan></text>
 <rect class="s2" x="187" y="366" width="10" height="10" rx="2"/>
 <text class="l" x="203" y="376">TypeScript <tspan class="v" dx="2">12%</tspan></text>
 <rect class="s3" x="342" y="366" width="10" height="10" rx="2"/>
-<text class="l" x="358" y="376">Python <tspan class="v" dx="2">10%</tspan></text>
+<text class="l" x="358" y="376">Python <tspan class="v" dx="2">11%</tspan></text>
 <rect class="s4" x="497" y="366" width="10" height="10" rx="2"/>
 <text class="l" x="513" y="376">Kotlin <tspan class="v" dx="2">5%</tspan></text>
 <rect class="s0" x="652" y="366" width="10" height="10" rx="2"/>
-<text class="l" x="668" y="376">Other <tspan class="v" dx="2">7%</tspan></text>
+<text class="l" x="668" y="376">Other <tspan class="v" dx="2">6%</tspan></text>
 <text class="n" x="32" y="402">Totals across public and private repositories. A project can target more than one platform.</text>
 </svg>
