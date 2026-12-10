@@ -263,9 +263,15 @@ def main():
                         help="print the names of repositories without a type topic (local runs only)")
     parser.add_argument("--allow-unlabelled", action="store_true",
                         help="write the images even when some repositories have no type topic")
+    parser.add_argument("--expect-private", action="store_true",
+                        help="stop if no private repository is visible, which means the token "
+                             "cannot see them and the totals would be wrong")
     args = parser.parse_args()
 
     repos = fetch_repositories()
+    if args.expect_private and not any(repo["private"] for repo in repos):
+        print("No private repository is visible to this token; not writing.", file=sys.stderr)
+        return 1
     if args.labels:
         extra = json.loads(args.labels.read_text())
         for repo in repos:
