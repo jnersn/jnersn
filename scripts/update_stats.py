@@ -177,11 +177,11 @@ def color_rule(languages, colors, theme):
 # Layout sizes in pixels. The image has no frame or outer padding: its content
 # touches the edges, so the page it sits on supplies the spacing.
 LAYOUT = dict(
-    width=672, hero=30, label=13, head=11, note=11, hero_dx=7, sec_dx=5,
-    hero_rule=21, rule_head=26, head_row=16, row=24, bar=10, value_gap=7, rows_block=152,
-    col2=368, type_bar=146, platform_bar=63, type_max=172, platform_max=208, unit_max=17,
-    lang_gap=12, lang_bar=12, legend_gap=26, swatch=9, swatch_text=14, legend_step=134,
-    note_gap=23,
+    width=776, hero=34, label=14, head=12, note=12, hero_dx=8, sec_dx=6,
+    hero_rule=24, rule_head=30, head_row=19, row=28, bar=12, value_gap=8, rows_block=176,
+    col2=424, type_bar=168, platform_bar=72, type_max=200, platform_max=240, unit_max=20,
+    lang_gap=14, lang_bar=14, legend_gap=30, swatch=10, swatch_text=16, legend_step=155,
+    note_gap=26,
 )
 
 
