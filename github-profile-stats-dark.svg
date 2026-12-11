@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="424" viewBox="0 0 840 424" role="img" aria-labelledby="t d">
 <title id="t">Repository statistics</title>
-<desc id="d">30 repositories, 12 public. By type: 8 apps, 6 libraries, 6 command line tools, 6 automation and setup, 4 websites and services. By platform: macOS 12, iOS 7, Web 4, Linux 3, Android 1. Code by language: Swift 66%, TypeScript 12%, Python 11%, Kotlin 5%, other 6%.</desc>
+<desc id="d">33 repositories, 12 public. By type: 9 command line tools, 8 apps, 6 libraries, 6 automation and setup, 4 websites and services. By platform: macOS 14, iOS 8, Web 4, Linux 3, Android 1. Code by language: Swift 66%, TypeScript 12%, Python 11%, Kotlin 5%, other 6%.</desc>
 <style>
 .bg{fill:#ffffff;stroke:#d9dde3}
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#191919}
@@ -21,40 +21,40 @@ text{fill:#efefef}
 .s1{fill:#F05138}.s2{fill:#4C8FDB}.s3{fill:#FFD43B}.s4{fill:#A97BFF}.s0{fill:#6b7280}
 </style>
 <rect class="bg" x=".5" y=".5" width="839" height="423" rx="12"/>
-<text x="32" y="62"><tspan class="hero">30</tspan><tspan class="l" dx="8">repositories</tspan><tspan class="l sec" dx="6">· 12 public</tspan></text>
+<text x="32" y="62"><tspan class="hero">33</tspan><tspan class="l" dx="8">repositories</tspan><tspan class="l sec" dx="6">· 12 public</tspan></text>
 <line class="rule" x1="32" x2="808" y1="86" y2="86"/>
 <text class="h" x="32" y="116">By type</text>
-<text class="l" x="32" y="146">Apps</text>
-<path class="bar" d="M200 135h156a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-156z"/>
-<text class="v" x="368" y="146">8</text>
-<text class="l" x="32" y="174">Libraries</text>
-<path class="bar" d="M200 163h116a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-116z"/>
-<text class="v" x="328" y="174">6</text>
-<text class="l" x="32" y="202">Command line tools</text>
-<path class="bar" d="M200 191h116a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-116z"/>
-<text class="v" x="328" y="202">6</text>
+<text class="l" x="32" y="146">Command line tools</text>
+<path class="bar" d="M200 135h150.3a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-150.3z"/>
+<text class="v" x="362.3" y="146">9</text>
+<text class="l" x="32" y="174">Apps</text>
+<path class="bar" d="M200 163h133.1a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-133.1z"/>
+<text class="v" x="345.1" y="174">8</text>
+<text class="l" x="32" y="202">Libraries</text>
+<path class="bar" d="M200 191h98.9a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-98.9z"/>
+<text class="v" x="310.9" y="202">6</text>
 <text class="l" x="32" y="230">Automation and setup</text>
-<path class="bar" d="M200 219h116a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-116z"/>
-<text class="v" x="328" y="230">6</text>
+<path class="bar" d="M200 219h98.9a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-98.9z"/>
+<text class="v" x="310.9" y="230">6</text>
 <text class="l" x="32" y="258">Websites and services</text>
-<path class="bar" d="M200 247h76a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-76z"/>
-<text class="v" x="288" y="258">4</text>
+<path class="bar" d="M200 247h64.6a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-64.6z"/>
+<text class="v" x="276.6" y="258">4</text>
 <text class="h" x="456" y="116">By platform</text>
 <text class="l" x="456" y="146">macOS</text>
 <path class="bar" d="M528 135h236a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-236z"/>
-<text class="v" x="776" y="146">12</text>
+<text class="v" x="776" y="146">14</text>
 <text class="l" x="456" y="174">iOS</text>
-<path class="bar" d="M528 163h136a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-136z"/>
-<text class="v" x="676" y="174">7</text>
+<path class="bar" d="M528 163h133.1a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-133.1z"/>
+<text class="v" x="673.1" y="174">8</text>
 <text class="l" x="456" y="202">Web</text>
-<path class="bar" d="M528 191h76a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-76z"/>
-<text class="v" x="616" y="202">4</text>
+<path class="bar" d="M528 191h64.6a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-64.6z"/>
+<text class="v" x="604.6" y="202">4</text>
 <text class="l" x="456" y="230">Linux</text>
-<path class="bar" d="M528 219h56a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-56z"/>
-<text class="v" x="596" y="230">3</text>
+<path class="bar" d="M528 219h47.4a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-47.4z"/>
+<text class="v" x="587.4" y="230">3</text>
 <text class="l" x="456" y="258">Android</text>
-<path class="bar" d="M528 247h16a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-16z"/>
-<text class="v" x="556" y="258">1</text>
+<path class="bar" d="M528 247h13.1a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-13.1z"/>
+<text class="v" x="553.1" y="258">1</text>
 <line class="rule" x1="32" x2="808" y1="292" y2="292"/>
 <text class="h" x="32" y="322">Code by language</text>
 <clipPath id="c"><rect x="32" y="336" width="776" height="14" rx="4"/></clipPath><g clip-path="url(#c)">
