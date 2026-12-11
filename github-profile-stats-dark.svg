@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="672" height="321" viewBox="0 0 672 321" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="776" height="369" viewBox="0 0 776 369" role="img" aria-labelledby="t d">
 <title id="t">Repository statistics</title>
 <desc id="d">33 repositories, 17 public. By type: 9 command line tools, 8 apps, 6 libraries, 6 automation and setup, 4 websites and services. By platform: macOS 17, iOS 8, Web 4, Linux 4, Android 1. Code by language: Swift 66%, TypeScript 12%, Python 11%, Kotlin 5%, other 6%.</desc>
 <style>
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#191919}
 .sec{fill:#666666}
-.hero{font-size:30px;font-weight:700}
-.h{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;fill:#666666}
-.l{font-size:13px}
-.v{font-size:13px;font-weight:600}
-.n{font-size:11px;fill:#666666}
+.hero{font-size:34px;font-weight:700}
+.h{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;fill:#666666}
+.l{font-size:14px}
+.v{font-size:14px;font-weight:600}
+.n{font-size:12px;fill:#666666}
 .rule{stroke:#e6e8ec}
 .bar{fill:#257de0}
 .s1{fill:#F05138}.s2{fill:#3178C6}.s3{fill:#F5C211}.s4{fill:#7F52FF}.s0{fill:#a3a8b0}
@@ -18,58 +18,58 @@ text{fill:#efefef}
 .bar{fill:#338ced}
 .s1{fill:#F05138}.s2{fill:#4C8FDB}.s3{fill:#FFD43B}.s4{fill:#A97BFF}.s0{fill:#6b7280}
 </style>
-<text x="0" y="23"><tspan class="hero">33</tspan><tspan class="l" dx="7">repositories</tspan><tspan class="l sec" dx="5">· 17 public</tspan></text>
-<line class="rule" x1="0" x2="672" y1="44" y2="44"/>
-<text class="h" x="0" y="70">By type</text>
-<text class="l" x="0" y="96">Command line tools</text>
-<path class="bar" d="M146 86h106.8a3.3 3.3 0 0 1 3.3 3.3v3.3a3.3 3.3 0 0 1-3.3 3.3h-106.8z"/>
-<text class="v" x="263.1" y="96">9</text>
-<text class="l" x="0" y="120">Apps</text>
-<path class="bar" d="M146 110h94.5a3.3 3.3 0 0 1 3.3 3.3v3.3a3.3 3.3 0 0 1-3.3 3.3h-94.5z"/>
-<text class="v" x="250.9" y="120">8</text>
-<text class="l" x="0" y="144">Libraries</text>
-<path class="bar" d="M146 134h70.1a3.3 3.3 0 0 1 3.3 3.3v3.3a3.3 3.3 0 0 1-3.3 3.3h-70.1z"/>
-<text class="v" x="226.4" y="144">6</text>
-<text class="l" x="0" y="168">Automation and setup</text>
-<path class="bar" d="M146 158h70.1a3.3 3.3 0 0 1 3.3 3.3v3.3a3.3 3.3 0 0 1-3.3 3.3h-70.1z"/>
-<text class="v" x="226.4" y="168">6</text>
-<text class="l" x="0" y="192">Websites and services</text>
-<path class="bar" d="M146 182h45.6a3.3 3.3 0 0 1 3.3 3.3v3.3a3.3 3.3 0 0 1-3.3 3.3h-45.6z"/>
-<text class="v" x="201.9" y="192">4</text>
-<text class="h" x="368" y="70">By platform</text>
-<text class="l" x="368" y="96">macOS</text>
-<path class="bar" d="M431 86h204.7a3.3 3.3 0 0 1 3.3 3.3v3.3a3.3 3.3 0 0 1-3.3 3.3h-204.7z"/>
-<text class="v" x="646" y="96">17</text>
-<text class="l" x="368" y="120">iOS</text>
-<path class="bar" d="M431 110h94.5a3.3 3.3 0 0 1 3.3 3.3v3.3a3.3 3.3 0 0 1-3.3 3.3h-94.5z"/>
-<text class="v" x="535.9" y="120">8</text>
-<text class="l" x="368" y="144">Web</text>
-<path class="bar" d="M431 134h45.6a3.3 3.3 0 0 1 3.3 3.3v3.3a3.3 3.3 0 0 1-3.3 3.3h-45.6z"/>
-<text class="v" x="486.9" y="144">4</text>
-<text class="l" x="368" y="168">Linux</text>
-<path class="bar" d="M431 158h45.6a3.3 3.3 0 0 1 3.3 3.3v3.3a3.3 3.3 0 0 1-3.3 3.3h-45.6z"/>
-<text class="v" x="486.9" y="168">4</text>
-<text class="l" x="368" y="192">Android</text>
-<path class="bar" d="M431 182h8.9a3.3 3.3 0 0 1 3.3 3.3v3.3a3.3 3.3 0 0 1-3.3 3.3h-8.9z"/>
-<text class="v" x="450.2" y="192">1</text>
-<line class="rule" x1="0" x2="672" y1="222" y2="222"/>
-<text class="h" x="0" y="248">Code by language</text>
-<clipPath id="c"><rect x="0" y="260" width="672" height="12" rx="3.4"/></clipPath><g clip-path="url(#c)">
-<rect class="s1" x="0.0" y="260" width="438.2" height="12"/>
-<rect class="s2" x="440.2" y="260" width="79.7" height="12"/>
-<rect class="s3" x="521.9" y="260" width="73.0" height="12"/>
-<rect class="s4" x="597.0" y="260" width="33.2" height="12"/>
-<rect class="s0" x="632.2" y="260" width="39.8" height="12"/>
+<text x="0" y="26"><tspan class="hero">33</tspan><tspan class="l" dx="8">repositories</tspan><tspan class="l sec" dx="6">· 17 public</tspan></text>
+<line class="rule" x1="0" x2="776" y1="50" y2="50"/>
+<text class="h" x="0" y="80">By type</text>
+<text class="l" x="0" y="110">Command line tools</text>
+<path class="bar" d="M168 99h123.1a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-123.1z"/>
+<text class="v" x="303.1" y="110">9</text>
+<text class="l" x="0" y="138">Apps</text>
+<path class="bar" d="M168 127h108.9a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-108.9z"/>
+<text class="v" x="288.9" y="138">8</text>
+<text class="l" x="0" y="166">Libraries</text>
+<path class="bar" d="M168 155h80.7a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-80.7z"/>
+<text class="v" x="260.7" y="166">6</text>
+<text class="l" x="0" y="194">Automation and setup</text>
+<path class="bar" d="M168 183h80.7a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-80.7z"/>
+<text class="v" x="260.7" y="194">6</text>
+<text class="l" x="0" y="222">Websites and services</text>
+<path class="bar" d="M168 211h52.5a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-52.5z"/>
+<text class="v" x="232.5" y="222">4</text>
+<text class="h" x="424" y="80">By platform</text>
+<text class="l" x="424" y="110">macOS</text>
+<path class="bar" d="M496 99h236a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-236z"/>
+<text class="v" x="744" y="110">17</text>
+<text class="l" x="424" y="138">iOS</text>
+<path class="bar" d="M496 127h108.9a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-108.9z"/>
+<text class="v" x="616.9" y="138">8</text>
+<text class="l" x="424" y="166">Web</text>
+<path class="bar" d="M496 155h52.5a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-52.5z"/>
+<text class="v" x="560.5" y="166">4</text>
+<text class="l" x="424" y="194">Linux</text>
+<path class="bar" d="M496 183h52.5a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-52.5z"/>
+<text class="v" x="560.5" y="194">4</text>
+<text class="l" x="424" y="222">Android</text>
+<path class="bar" d="M496 211h10.1a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-10.1z"/>
+<text class="v" x="518.1" y="222">1</text>
+<line class="rule" x1="0" x2="776" y1="256" y2="256"/>
+<text class="h" x="0" y="286">Code by language</text>
+<clipPath id="c"><rect x="0" y="300" width="776" height="14" rx="4"/></clipPath><g clip-path="url(#c)">
+<rect class="s1" x="0.0" y="300" width="506.9" height="14"/>
+<rect class="s2" x="508.9" y="300" width="92.2" height="14"/>
+<rect class="s3" x="603.0" y="300" width="84.5" height="14"/>
+<rect class="s4" x="689.5" y="300" width="38.4" height="14"/>
+<rect class="s0" x="729.9" y="300" width="46.1" height="14"/>
 </g>
-<rect class="s1" x="0" y="286" width="9" height="9" rx="2"/>
-<text class="l" x="14" y="295">Swift <tspan class="v" dx="2">66%</tspan></text>
-<rect class="s2" x="134" y="286" width="9" height="9" rx="2"/>
-<text class="l" x="148" y="295">TypeScript <tspan class="v" dx="2">12%</tspan></text>
-<rect class="s3" x="268" y="286" width="9" height="9" rx="2"/>
-<text class="l" x="282" y="295">Python <tspan class="v" dx="2">11%</tspan></text>
-<rect class="s4" x="402" y="286" width="9" height="9" rx="2"/>
-<text class="l" x="416" y="295">Kotlin <tspan class="v" dx="2">5%</tspan></text>
-<rect class="s0" x="536" y="286" width="9" height="9" rx="2"/>
-<text class="l" x="550" y="295">Other <tspan class="v" dx="2">6%</tspan></text>
-<text class="n" x="0" y="318">Totals across public and private repositories. A project can target more than one platform.</text>
+<rect class="s1" x="0" y="330" width="10" height="10" rx="2"/>
+<text class="l" x="16" y="340">Swift <tspan class="v" dx="2">66%</tspan></text>
+<rect class="s2" x="155" y="330" width="10" height="10" rx="2"/>
+<text class="l" x="171" y="340">TypeScript <tspan class="v" dx="2">12%</tspan></text>
+<rect class="s3" x="310" y="330" width="10" height="10" rx="2"/>
+<text class="l" x="326" y="340">Python <tspan class="v" dx="2">11%</tspan></text>
+<rect class="s4" x="465" y="330" width="10" height="10" rx="2"/>
+<text class="l" x="481" y="340">Kotlin <tspan class="v" dx="2">5%</tspan></text>
+<rect class="s0" x="620" y="330" width="10" height="10" rx="2"/>
+<text class="l" x="636" y="340">Other <tspan class="v" dx="2">6%</tspan></text>
+<text class="n" x="0" y="366">Totals across public and private repositories. A project can target more than one platform.</text>
 </svg>
