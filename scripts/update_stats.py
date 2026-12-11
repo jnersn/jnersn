@@ -175,13 +175,16 @@ def color_rule(languages, colors, theme):
 
 
 # Layout sizes in pixels. The image has no frame or outer padding: its content
-# touches the edges, so the page it sits on supplies the spacing.
+# touches the edges, so the page it sits on supplies the spacing. The README
+# shows it at full width, which is 846 px on a desktop profile page; at that
+# width the text matches GitHub's own sizes (14 px like repository names, 12 px
+# like descriptions).
 LAYOUT = dict(
-    width=776, hero=34, label=14, head=12, note=12, hero_dx=8, sec_dx=6,
-    hero_rule=24, rule_head=30, head_row=19, row=28, bar=12, value_gap=8, rows_block=176,
-    col2=424, type_bar=168, platform_bar=72, type_max=200, platform_max=240, unit_max=20,
-    lang_gap=14, lang_bar=14, legend_gap=30, swatch=10, swatch_text=16, legend_step=155,
-    note_gap=26,
+    width=846, hero=32, label=14, head=12, note=12, hero_dx=8, sec_dx=6,
+    hero_rule=22, rule_head=28, head_row=18, row=26, bar=11, value_gap=8, rows_block=164,
+    col2=462, type_bar=168, platform_bar=72, type_max=240, platform_max=260, unit_max=20,
+    lang_gap=13, lang_bar=12, legend_gap=28, swatch=10, swatch_text=16, legend_step=170,
+    note_gap=24,
 )
 
 
