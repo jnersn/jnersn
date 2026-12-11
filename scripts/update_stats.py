@@ -137,16 +137,20 @@ def num(value):
     return str(int(rounded)) if rounded == int(rounded) else f"{rounded:.1f}"
 
 
-def bar_rows(rows, label_x, bar_x, unit):
+def bar_rows(rows, z, label_x, bar_x, unit, top):
+    radius = z["bar"] / 3
+    side = z["bar"] - 2 * radius
+    r = num(radius)
     lines = []
     for index, (label, count) in enumerate(rows):
-        top = 135 + 28 * index
-        baseline = top + 11
+        row_top = top + z["row"] * index
+        baseline = num(row_top + round(z["bar"] / 2 + z["label"] * 0.36))
         width = unit * count
-        inner = num(max(width - 4, 0))
+        inner = num(max(width - radius, 0))
         lines.append(f'<text class="l" x="{label_x}" y="{baseline}">{label}</text>')
-        lines.append(f'<path class="bar" d="M{bar_x} {top}h{inner}a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-{inner}z"/>')
-        lines.append(f'<text class="v" x="{num(bar_x + width + 8)}" y="{baseline}">{count}</text>')
+        lines.append(f'<path class="bar" d="M{bar_x} {row_top}h{inner}a{r} {r} 0 0 1 {r} {r}'
+                     f'v{num(side)}a{r} {r} 0 0 1-{r} {r}h-{inner}z"/>')
+        lines.append(f'<text class="v" x="{num(bar_x + width + z["value_gap"])}" y="{baseline}">{count}</text>')
     return lines
 
 
@@ -170,15 +174,27 @@ def color_rule(languages, colors, theme):
                    for cls, color in zip(segment_classes(languages), colors))
 
 
+# Layout sizes in pixels. The image has no frame or outer padding: its content
+# touches the edges, so the page it sits on supplies the spacing.
+LAYOUT = dict(
+    width=672, hero=30, label=13, head=11, note=11, hero_dx=7, sec_dx=5,
+    hero_rule=21, rule_head=26, head_row=16, row=24, bar=10, value_gap=7, rows_block=152,
+    col2=368, type_bar=146, platform_bar=63, type_max=172, platform_max=208, unit_max=17,
+    lang_gap=12, lang_bar=12, legend_gap=26, swatch=9, swatch_text=14, legend_step=134,
+    note_gap=23,
+)
+
+
 def render(stats, dark):
+    z = LAYOUT
     kinds, platforms, languages = stats["kinds"], stats["platforms"], stats["languages"]
     colors = language_colors(languages)
     classes = segment_classes(languages)
 
     # One scale for both columns so their bars compare; shrink it when a count outgrows its column.
-    unit = min([20.0]
-               + [200 / count for _, count in kinds[:1]]
-               + [240 / count for _, count in platforms[:1]])
+    unit = min([float(z["unit_max"])]
+               + [z["type_max"] / count for _, count in kinds[:1]]
+               + [z["platform_max"] / count for _, count in platforms[:1]])
 
     desc = (
         f'{stats["total"]} repositories, {stats["public"]} public. '
@@ -189,21 +205,19 @@ def render(stats, dark):
     )
 
     style = [
-        ".bg{fill:#ffffff;stroke:#d9dde3}",
         'text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#191919}',
         ".sec{fill:#666666}",
-        ".hero{font-size:34px;font-weight:700}",
-        ".h{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;fill:#666666}",
-        ".l{font-size:14px}",
-        ".v{font-size:14px;font-weight:600}",
-        ".n{font-size:12px;fill:#666666}",
+        f".hero{{font-size:{z['hero']}px;font-weight:700}}",
+        f".h{{font-size:{z['head']}px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;fill:#666666}}",
+        f".l{{font-size:{z['label']}px}}",
+        f".v{{font-size:{z['label']}px;font-weight:600}}",
+        f".n{{font-size:{z['note']}px;fill:#666666}}",
         ".rule{stroke:#e6e8ec}",
         ".bar{fill:#257de0}",
         color_rule(languages, colors, 0),
     ]
     if dark:
         style += [
-            ".bg{fill:#0d1117;stroke:#30363d}",
             "text{fill:#efefef}",
             ".sec,.h,.n{fill:#9c9c9c}",
             ".rule{stroke:#262c34}",
@@ -211,42 +225,57 @@ def render(stats, dark):
             color_rule(languages, colors, 1),
         ]
 
+    width = z["width"]
+    hero_y = math.ceil(z["hero"] * 0.76)  # baseline that keeps the figures' tops inside the image
+    rule1 = hero_y + z["hero_rule"]
+    head1 = rule1 + z["rule_head"]
+    rule2 = head1 + z["rows_block"]
+    head2 = rule2 + z["rule_head"]
+    lang_y = head2 + z["lang_gap"]
+    swatch_y = lang_y + z["legend_gap"]
+    legend_y = swatch_y + z["swatch"]
+    note_y = legend_y + z["note_gap"]
+    height = note_y + math.ceil(z["note"] * 0.25)  # room for descenders
+    col2 = z["col2"]
+
     out = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="424" viewBox="0 0 840 424" role="img" aria-labelledby="t d">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="t d">',
         '<title id="t">Repository statistics</title>',
         f'<desc id="d">{desc}</desc>',
         "<style>",
         *style,
         "</style>",
-        '<rect class="bg" x=".5" y=".5" width="839" height="423" rx="12"/>',
-        f'<text x="32" y="62"><tspan class="hero">{stats["total"]}</tspan>'
-        '<tspan class="l" dx="8">repositories</tspan>'
-        f'<tspan class="l sec" dx="6">· {stats["public"]} public</tspan></text>',
-        '<line class="rule" x1="32" x2="808" y1="86" y2="86"/>',
-        '<text class="h" x="32" y="116">By type</text>',
-        *bar_rows(kinds, 32, 200, unit),
-        '<text class="h" x="456" y="116">By platform</text>',
-        *bar_rows(platforms, 456, 528, unit),
-        '<line class="rule" x1="32" x2="808" y1="292" y2="292"/>',
-        '<text class="h" x="32" y="322">Code by language</text>',
-        '<clipPath id="c"><rect x="32" y="336" width="776" height="14" rx="4"/></clipPath><g clip-path="url(#c)">',
+        f'<text x="0" y="{hero_y}"><tspan class="hero">{stats["total"]}</tspan>'
+        f'<tspan class="l" dx="{z["hero_dx"]}">repositories</tspan>'
+        f'<tspan class="l sec" dx="{z["sec_dx"]}">· {stats["public"]} public</tspan></text>',
+        f'<line class="rule" x1="0" x2="{width}" y1="{rule1}" y2="{rule1}"/>',
+        f'<text class="h" x="0" y="{head1}">By type</text>',
+        *bar_rows(kinds, z, 0, z["type_bar"], unit, head1 + z["head_row"]),
+        f'<text class="h" x="{col2}" y="{head1}">By platform</text>',
+        *bar_rows(platforms, z, col2, col2 + z["platform_bar"], unit, head1 + z["head_row"]),
+        f'<line class="rule" x1="0" x2="{width}" y1="{rule2}" y2="{rule2}"/>',
+        f'<text class="h" x="0" y="{head2}">Code by language</text>',
+        f'<clipPath id="c"><rect x="0" y="{lang_y}" width="{width}" height="{z["lang_bar"]}" '
+        f'rx="{num(z["lang_bar"] * 2 / 7)}"/></clipPath><g clip-path="url(#c)">',
     ]
 
     gap = 2
-    usable = 776 - gap * (len(languages) - 1)
-    x = 32.0
+    usable = width - gap * (len(languages) - 1)
+    x = 0.0
     for cls, (_, share) in zip(classes, languages):
-        width = usable * share / 100
-        out.append(f'<rect class="{cls}" x="{x:.1f}" y="336" width="{width:.1f}" height="14"/>')
-        x += width + gap
+        segment = usable * share / 100
+        out.append(f'<rect class="{cls}" x="{x:.1f}" y="{lang_y}" width="{segment:.1f}" height="{z["lang_bar"]}"/>')
+        x += segment + gap
     out.append("</g>")
 
     for index, (cls, (name, share)) in enumerate(zip(classes, languages)):
-        left = 32 + 155 * index
-        out.append(f'<rect class="{cls}" x="{left}" y="366" width="10" height="10" rx="2"/>')
-        out.append(f'<text class="l" x="{left + 16}" y="376">{name} <tspan class="v" dx="2">{share}%</tspan></text>')
+        left = z["legend_step"] * index
+        out.append(f'<rect class="{cls}" x="{left}" y="{swatch_y}" width="{z["swatch"]}" height="{z["swatch"]}" rx="2"/>')
+        out.append(f'<text class="l" x="{left + z["swatch_text"]}" y="{legend_y}">{name} '
+                   f'<tspan class="v" dx="2">{share}%</tspan></text>')
 
-    out.append('<text class="n" x="32" y="402">Totals across public and private repositories. '
+    out.append(f'<text class="n" x="0" y="{note_y}">Totals across public and private repositories. '
                "A project can target more than one platform.</text>")
     out.append("</svg>")
     return "\n".join(out)
