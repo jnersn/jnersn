@@ -5,10 +5,10 @@ Reads every repository the authenticated user owns (public and private,
 forks and archived ones left out) through `gh api graphql` and writes
 github-profile-stats.svg and github-profile-stats-dark.svg.
 
-Type and platform come from topics set on each repository:
-  kind-app, kind-library, kind-cli, kind-automation, kind-web   (exactly one)
-  platform-macos, platform-ios, platform-web, platform-linux,
-  platform-android                                              (any number)
+Type and platform come from plain topics set on each repository:
+  type:      app, library, cli, automation, website   (at least one; when a
+             repository has several, the first in this order counts)
+  platform:  macos, ios, web, linux, android           (any number)
 
 This repository is public and so are its workflow logs, so the script
 prints totals only. Repository names are printed only with --names, which
@@ -22,19 +22,19 @@ import subprocess
 import sys
 from pathlib import Path
 
-KINDS = [  # display order, used to break ties
-    ("kind-app", "Apps"),
-    ("kind-library", "Libraries"),
-    ("kind-cli", "Command line tools"),
-    ("kind-automation", "Automation and setup"),
-    ("kind-web", "Websites and services"),
+KINDS = [  # display order; also decides a repository's type when it has several type topics
+    ("app", "Apps"),
+    ("library", "Libraries"),
+    ("cli", "Command line tools"),
+    ("automation", "Automation and setup"),
+    ("website", "Websites and services"),
 ]
 PLATFORMS = [
-    ("platform-macos", "macOS"),
-    ("platform-ios", "iOS"),
-    ("platform-web", "Web"),
-    ("platform-linux", "Linux"),
-    ("platform-android", "Android"),
+    ("macos", "macOS"),
+    ("ios", "iOS"),
+    ("web", "Web"),
+    ("linux", "Linux"),
+    ("android", "Android"),
 ]
 MAX_ROWS = 5
 TOP_LANGUAGES = 4
@@ -98,12 +98,12 @@ def collect(repos):
     languages = {}
     unlabelled = []
     for repo in repos:
-        repo_kinds = [t for t in repo["topics"] if t in kinds]
-        if len(repo_kinds) == 1:
-            kinds[repo_kinds[0]] += 1
+        kind = next((key for key, _ in KINDS if key in repo["topics"]), None)
+        if kind:
+            kinds[kind] += 1
         else:
             unlabelled.append(repo["name"])
-        for topic in repo["topics"]:
+        for topic in set(repo["topics"]):
             if topic in platforms:
                 platforms[topic] += 1
         for language, size in repo["languages"].items():
@@ -280,7 +280,7 @@ def main():
     stats = collect(repos)
     unlabelled = stats["unlabelled"]
     if unlabelled:
-        print(f"{len(unlabelled)} of {stats['total']} repositories do not have exactly one kind-* topic.",
+        print(f"{len(unlabelled)} of {stats['total']} repositories have no type topic (app, library, cli, automation or website).",
               file=sys.stderr)
         if args.names:
             print("\n".join(sorted(unlabelled)), file=sys.stderr)
