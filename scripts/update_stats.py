@@ -180,8 +180,8 @@ def color_rule(languages, colors, theme):
 # width the text matches GitHub's own sizes (14 px like repository names, 12 px
 # like descriptions).
 LAYOUT = dict(
-    width=846, hero=32, label=14, head=12, note=12, hero_dx=8, sec_dx=6,
-    hero_rule=22, rule_head=28, head_row=18, row=26, bar=11, value_gap=8, rows_block=164,
+    width=846, label=14, head=12, note=12,
+    rule_head=28, head_row=18, row=26, bar=11, value_gap=8, rows_rule=20,
     col2=462, type_bar=168, platform_bar=72, type_max=240, platform_max=260, unit_max=20,
     lang_gap=13, lang_bar=12, legend_gap=28, swatch=10, swatch_text=16, legend_step=170,
     note_gap=24,
@@ -209,8 +209,6 @@ def render(stats, dark):
 
     style = [
         'text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#191919}',
-        ".sec{fill:#666666}",
-        f".hero{{font-size:{z['hero']}px;font-weight:700}}",
         f".h{{font-size:{z['head']}px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;fill:#666666}}",
         f".l{{font-size:{z['label']}px}}",
         f".v{{font-size:{z['label']}px;font-weight:600}}",
@@ -222,17 +220,16 @@ def render(stats, dark):
     if dark:
         style += [
             "text{fill:#efefef}",
-            ".sec,.h,.n{fill:#9c9c9c}",
+            ".h,.n{fill:#9c9c9c}",
             ".rule{stroke:#262c34}",
             ".bar{fill:#338ced}",
             color_rule(languages, colors, 1),
         ]
 
     width = z["width"]
-    hero_y = math.ceil(z["hero"] * 0.76)  # baseline that keeps the figures' tops inside the image
-    rule1 = hero_y + z["hero_rule"]
-    head1 = rule1 + z["rule_head"]
-    rule2 = head1 + z["rows_block"]
+    head1 = math.ceil(z["head"] * 0.76)  # baseline that keeps the capitals' tops inside the image
+    rows_end = head1 + z["head_row"] + z["row"] * (max(len(kinds), len(platforms)) - 1) + z["bar"]
+    rule2 = rows_end + z["rows_rule"]  # about the same space as below the line, up to the heading's capitals
     head2 = rule2 + z["rule_head"]
     lang_y = head2 + z["lang_gap"]
     swatch_y = lang_y + z["legend_gap"]
@@ -249,10 +246,6 @@ def render(stats, dark):
         "<style>",
         *style,
         "</style>",
-        f'<text x="0" y="{hero_y}"><tspan class="hero">{stats["total"]}</tspan>'
-        f'<tspan class="l" dx="{z["hero_dx"]}">repositories</tspan>'
-        f'<tspan class="l sec" dx="{z["sec_dx"]}">· {stats["public"]} public</tspan></text>',
-        f'<line class="rule" x1="0" x2="{width}" y1="{rule1}" y2="{rule1}"/>',
         f'<text class="h" x="0" y="{head1}">By type</text>',
         *bar_rows(kinds, z, 0, z["type_bar"], unit, head1 + z["head_row"]),
         f'<text class="h" x="{col2}" y="{head1}">By platform</text>',
